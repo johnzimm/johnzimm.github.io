@@ -35,64 +35,6 @@
             text-align: center;
         }
 
-        [hidden] {
-            display: none !important;
-        }
-
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        input,
-        select,
-        button {
-            min-height: 44px;
-            padding: 8px 14px;
-            border: 1px solid #8c8c8c;
-            border-radius: 8px;
-            color: #ffffff;
-            background-color: #333333;
-            font: inherit;
-            font-size: 16px;
-        }
-
-        input {
-            flex: 1 1 220px;
-            min-width: 0;
-        }
-
-        input::placeholder {
-            color: #c8c8c8;
-            opacity: 1;
-        }
-
-        .sort {
-            display: flex;
-            flex: 0 1 auto;
-            align-items: center;
-            gap: 10px;
-        }
-
-        button {
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        button:hover,
-        button[aria-pressed="true"] {
-            color: #333333;
-            background-color: #ffffff;
-        }
-
-        #count {
-            margin: 16px 0 12px;
-            color: #c8c8c8;
-            font-size: 14px;
-        }
-
         ul {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -136,19 +78,11 @@
             line-height: 1.5;
         }
 
-        .card .meta {
-            margin-top: auto;
-            color: #c8c8c8;
-            font-size: 13px;
-        }
-
-        .card:hover,
-        .card:hover .meta {
+        .card:hover {
             color: #333333;
             background-color: #ffffff;
         }
 
-        :focus-visible,
         .card a:focus-visible::after {
             outline: 3px solid #ffffff;
             outline-offset: 3px;
@@ -164,119 +98,30 @@
     <main>
         <h1>Projects</h1>
 
-        <div id="controls" hidden>
-            <div class="row">
-                <input id="search" type="search" placeholder="Search" aria-label="Search projects" autocomplete="off" />
-                <label class="sort">Sort
-                    <select id="sort">
-                        <option value="newest">Newest</option>
-                        <option value="oldest">Oldest</option>
-                        <option value="az">A to Z</option>
-                        <option value="za">Z to A</option>
-                    </select>
-                </label>
-            </div>
-            <div class="row" id="tags" role="group" aria-label="Filter by type"></div>
-            <p id="count" role="status"></p>
-        </div>
-
-        <!--
-            To add a project, copy one <li> and change the link, name, description, tags and dates.
-            data-tags: separate with commas. The filter buttons are built from these.
-            data-started: the day the project began (YYYY-MM-DD). It drives Newest and Oldest.
-        -->
-        <ul id="projects">
-            <li class="card" data-tags="Woodworking" data-started="2026-12-23">
-                <h2><a href="https://zimm.gitlab.io/very-good-building/">Very Good Building</a></h2>
-                <p>Plans for things to build from standard lumber: a bed, a firewood shed and a dog bunk with a plant shelf.</p>
-                <p class="meta">Woodworking · Dec 23, 2026</p>
-            </li>
-            <li class="card" data-tags="Friends &amp; family,Events" data-started="2026-12-13">
-                <h2><a href="https://zimm.gitlab.io/jt-reunion/">JT Reunion</a></h2>
-                <p>Details, schedule and RSVP for the JT Family Reunion. Still a draft.</p>
-                <p class="meta">Friends &amp; family, Events · Dec 13, 2026</p>
-            </li>
-            <li class="card" data-tags="Friends &amp; family" data-started="2026-12-13">
-                <h2><a href="https://movie-night.john-zimm.workers.dev/">Movie Night</a></h2>
-                <p>A personality quiz for every movie night. Take one, then see who everyone else got.</p>
-                <p class="meta">Friends &amp; family · Dec 13, 2026</p>
-            </li>
-            <li class="card" data-tags="Tools" data-started="2026-12-12">
-                <h2><a href="https://zimm.gitlab.io/net-info/">NetInfo</a></h2>
-                <p>Your public IP address, reverse DNS, request headers and browser details, plus a subnet calculator.</p>
-                <p class="meta">Tools · Dec 12, 2026</p>
-            </li>
-            <li class="card" data-tags="Events" data-started="2026-12-10">
+        <!-- To add a project, copy one <li> and change the link, name and description. -->
+        <ul>
+            <li class="card">
                 <h2><a href="https://zimm.gitlab.io/pdx-events/">PDX Events</a></h2>
-                <p>Upcoming concerts, comedy, variety shows, classes and outdoor events around Portland, Oregon.</p>
-                <p class="meta">Events · Dec 10, 2026</p>
+                <p>What's on around Portland</p>
+            </li>
+            <li class="card">
+                <h2><a href="https://movie-night.john-zimm.workers.dev/">Movie Night</a></h2>
+                <p>Movie personality quizzes</p>
+            </li>
+            <li class="card">
+                <h2><a href="https://zimm.gitlab.io/jt-reunion/">JT Reunion</a></h2>
+                <p>Family reunion info (draft)</p>
+            </li>
+            <li class="card">
+                <h2><a href="https://zimm.gitlab.io/net-info/">NetInfo</a></h2>
+                <p>Your IP address and network info</p>
+            </li>
+            <li class="card">
+                <h2><a href="https://zimm.gitlab.io/very-good-building/">Very Good Building</a></h2>
+                <p>Woodworking plans</p>
             </li>
         </ul>
     </main>
-
-    <script>
-        (function () {
-            var byId = function (id) { return document.getElementById(id); };
-            var list = byId('projects'), search = byId('search'), sort = byId('sort'), tagBar = byId('tags');
-            var cards = Array.from(list.children).map(function (el) {
-                return {
-                    el: el,
-                    name: el.querySelector('h2').textContent,
-                    text: el.textContent.toLowerCase(),
-                    tags: el.dataset.tags.split(',').map(function (t) { return t.trim(); }),
-                    started: el.dataset.started
-                };
-            });
-            var az = function (a, b) { return a.name.localeCompare(b.name); };
-            var sorts = {
-                newest: function (a, b) { return b.started.localeCompare(a.started) || az(a, b); },
-                oldest: function (a, b) { return a.started.localeCompare(b.started) || az(a, b); },
-                az: az,
-                za: function (a, b) { return az(b, a); }
-            };
-            var allTags = Array.from(new Set(cards.flatMap(function (c) { return c.tags; }))).sort();
-
-            // The address keeps the current view, so a filtered page can be bookmarked or shared
-            var params = new URLSearchParams(location.search);
-            var tag = allTags.includes(params.get('type')) ? params.get('type') : '';
-            search.value = params.get('q') || '';
-            if (Object.hasOwn(sorts, params.get('sort') || '')) sort.value = params.get('sort');
-
-            [''].concat(allTags).forEach(function (t) {
-                var button = document.createElement('button');
-                button.type = 'button';
-                button.textContent = t || 'All';
-                button.dataset.tag = t;
-                button.addEventListener('click', function () { tag = t; update(); });
-                tagBar.append(button);
-            });
-
-            function update() {
-                var words = search.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
-                cards.sort(sorts[sort.value]).forEach(function (c) {
-                    var match = (!tag || c.tags.includes(tag)) && words.every(function (w) { return c.text.includes(w); });
-                    c.el.hidden = !match;
-                    if (match) shown++;
-                    list.append(c.el);
-                });
-                Array.from(tagBar.children).forEach(function (b) {
-                    b.setAttribute('aria-pressed', b.dataset.tag === tag);
-                });
-                byId('count').textContent = shown ? shown + ' of ' + cards.length + ' projects' : 'No projects match. Try All or clear the search.';
-
-                var q = new URLSearchParams();
-                if (search.value.trim()) q.set('q', search.value.trim());
-                if (tag) q.set('type', tag);
-                if (sort.value !== 'newest') q.set('sort', sort.value);
-                history.replaceState(null, '', q.toString() ? '?' + q : location.pathname);
-            }
-
-            search.addEventListener('input', update);
-            sort.addEventListener('change', update);
-            byId('controls').hidden = false;
-            update();
-        })();
-    </script>
 </body>
 
 </html>
